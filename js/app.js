@@ -3,32 +3,32 @@
    Routeur par hash (compatible GitHub Pages sans configuration),
    HUD, raccourcis clavier, actions globales.
    ===================================================================== */
-import { $, $$, html, icon, mount, prefersReducedMotion } from "./lib/dom.js?v=202611160255";
-import { sigil } from "./lib/format.js?v=202611160255";
-import { db, initData } from "./data/index.js?v=202611160255";
-import { openCreatePartie } from "./ui/forms.js?v=202611160255";
+import { $, $$, html, icon, mount, prefersReducedMotion } from "./lib/dom.js?v=202611271108";
+import { sigil } from "./lib/format.js?v=202611271108";
+import { db, initData } from "./data/index.js?v=202611271108";
+import { openCreatePartie } from "./ui/forms.js?v=202611271108";
 
-import * as Home from "./views/home.js?v=202611160255";
-import { isNative, setupNative } from "./lib/native.js?v=202611160255";
-import { enableSwipeNav } from "./ui/swipe.js?v=202611160255";
+import * as Home from "./views/home.js?v=202611271108";
+import { isNative, setupNative } from "./lib/native.js?v=202611271108";
+import { enableSwipeNav } from "./ui/swipe.js?v=202611271108";
 
 /* ---------------- Routes ----------------
    Seul l'accueil est chargé au démarrage. Les autres pages (et leurs
    dépendances, comme le générateur de QR code du billet) ne sont
    téléchargées qu'à la première visite : l'application s'ouvre plus vite. */
 const lazy = (load, name = "render") => async (...a) => (await load())[name](...a);
-const Parties = () => import("./views/parties.js?v=202611160255");
-const Outils = () => import("./views/outils.js?v=202611160255");
-const Partie = () => import("./views/partie.js?v=202611160255");
-const Profil = () => import("./views/profil.js?v=202611160255");
-const Social = () => import("./views/social.js?v=202611160255");
-const Auth = () => import("./views/auth.js?v=202611160255");
-const Messages = () => import("./views/messages.js?v=202611160255");
-const Lore = () => import("./views/lore.js?v=202611160255");
-const Legal = () => import("./views/legal.js?v=202611160255");
+const Parties = () => import("./views/parties.js?v=202611271108");
+const Outils = () => import("./views/outils.js?v=202611271108");
+const Partie = () => import("./views/partie.js?v=202611271108");
+const Profil = () => import("./views/profil.js?v=202611271108");
+const Social = () => import("./views/social.js?v=202611271108");
+const Auth = () => import("./views/auth.js?v=202611271108");
+const Messages = () => import("./views/messages.js?v=202611271108");
+const Lore = () => import("./views/lore.js?v=202611271108");
+const Legal = () => import("./views/legal.js?v=202611271108");
 
 const routes = [
-  { re: /^\/$/, nav: "home", title: "Taverne", view: Home.render },
+  { re: /^\/$/, nav: "home", title: "Accueil", view: Home.render },
   { re: /^\/parties$/, nav: "parties", title: "Parties", view: lazy(Parties) },
   { re: /^\/outils$/, nav: "outils", title: "Outils", view: lazy(Outils) },
   { re: /^\/partie\/([\w-]+)$/, keys: ["id"], nav: "parties", title: "Partie", view: lazy(Partie) },

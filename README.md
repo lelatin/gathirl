@@ -34,7 +34,7 @@ index.html              ← page unique (en-tête, sprite d'icônes, barre mobil
 css/
   base.css              ← jetons de design (couleurs, typo, courbes), reset, socle mobile, effet CRT
   components.css        ← boutons, puces, cartes MTG, formulaires, modales, toasts, barre d'onglets
-  pages.css             ← Taverne, Quête, Fiche, Missives, Pacte (connexion)
+  pages.css             ← Accueil, Quête, Fiche, Missives, Pacte (connexion)
 js/
   config.js             ← ⚙️ À MODIFIER : clés Supabase, rayon "près de chez vous", Google
   app.js                ← routeur (#/…), en-tête, raccourcis clavier
@@ -53,7 +53,7 @@ assets/img/             ← illustrations en WebP (récupérées de la version B
 
 | URL | Page |
 | --- | --- |
-| `#/` | La Taverne (accueil) |
+| `#/` | Accueil |
 | `#/parties` | Tableau des quêtes |
 | `#/partie/:id` | Détail d'une partie |
 | `#/profil` · `#/profil/:id` | Fiche de personnage |
